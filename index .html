@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family:sans-serif;
+  text-align:center;
+  background:#ff758c;
+  color:white;
+}
+
+.screen{display:none;}
+.active{display:block;}
+
+.gift{
+  width:80px;
+  height:80px;
+  margin:10px;
+  display:inline-block;
+  background:url('https://cdn-icons-png.flaticon.com/512/3468/3468379.png') no-repeat center/contain;
+  opacity:0.3;
+}
+
+.gift.active{opacity:1;}
+
+img,video{
+  max-width:90%;
+  margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCK SCREEN -->
+<div id="lock" class="screen active">
+  <h2>Better luck next time cutie 😉</h2>
+  <p id="timer"></p>
+</div>
+
+<!-- MAIN -->
+<div id="main" class="screen">
+  <h2>Happy Birthday ❤️</h2>
+
+  <div>
+    <div class="gift active" onclick="openGift(1)"></div>
+    <div class="gift" id="g2" onclick="openGift(2)"></div>
+    <div class="gift" id="g3" onclick="openGift(3)"></div>
+    <div class="gift" id="g4" onclick="openGift(4)"></div>
+    <div class="gift" id="g5" onclick="openGift(5)"></div>
+    <div class="gift" id="g6" onclick="openGift(6)"></div>
+  </div>
+
+  <div id="box"></div>
+</div>
+
+<!-- FINAL MESSAGE -->
+<div id="final" class="screen">
+  <h2>One last thing...</h2>
+  <p id="finalText"></p>
+</div>
+
+<!-- PERSONAL MESSAGE -->
+<div id="personal" class="screen">
+  <h2>Just for you ❤️</h2>
+  <p>
+    Shayad hum ab pehle jaise nahi rahe… aur beech mein bohot kuch change ho gaya.
+But sach kahu toh, mera dil abhi bhi wahi atka hua hai—tumhare paas.
+Mai aaj bhi tumhe utna hi pyaar karta hu, bina kisi doubt ke.
+I know things weren’t perfect between us… but what we had was real, and it still means everything to me.
+Main force nahi karunga, na hi kuch expect karta hu…
+bas itna chahta hu ki kabhi tumhe lage… ki shayad hum phir se try kar sakte hai,
+toh iss baar main aur bhi zyada sambhal ke rakhunga humein.
+Aaj ke din bas tum smile karo… kyuki tumhari smile hi meri favourite cheez thi, aur shayad hamesha rahegi.
+Happy Birthday… my love. ❤❤️
+  </p>
+</div>
+
+<script>
+
+// ⏳ TIMER (change time)
+const unlockTime = new Date("2026-04-19T20:32:00");
+
+function updateTimer(){
+  const now = new Date();
+  const diff = unlockTime - now;
+
+  if(diff <= 0){
+    document.getElementById('lock').style.display = "none";
+    document.getElementById('main').style.display = "block";
+    return;
+  }
+
+  const h = Math.floor(diff/3600000);
+  const m = Math.floor((diff%3600000)/60000);
+  const s = Math.floor((diff%60000)/1000);
+
+  document.getElementById('timer').innerText =
+    h+":"+m+":"+s;
+}
+
+setInterval(updateTimer,1000);
+updateTimer();
+
+// 🎁 GIFTS
+function openGift(n){
+  const box = document.getElementById('box');
+
+  if(n===1){
+    box.innerHTML = "<p>I know the things aren't the same anymore but my love is always the same happy birthday love chipkli tu joo bhi kar ya nah kar mau tera leeya wait karunga pls sweetie smjho haar kuch chiza bss humasa chordeena nhi sath deena peh hai chordeena toh sabsaa easy rehna hi toh hard hai❤️</p>";
+    document.getElementById('g2').classList.add('active');
+  }
+
+  if(n===2){
+    box.innerHTML = "<audio controls src='audio.mp3'></audio>";
+    document.getElementById('g3').classList.add('active');
+  }
+
+  if(n===3){
+    box.innerHTML = "<img src='image.jpg'>";
+    document.getElementById('g4').classList.add('active');
+  }
+
+  if(n===4){
+    box.innerHTML = "<img src='image2.jpg'>";
+    document.getElementById('g5').classList.add('active');
+  }
+
+  if(n===5){
+    box.innerHTML = "<video controls src='video.mp4'></video>";
+    document.getElementById('g6').classList.add('active');
+  }
+
+  if(n===6){
+    document.getElementById('main').style.display = "none";
+    document.getElementById('final').style.display = "block";
+
+    typeText(
+      "️pls baby mojha maaf kardeena kbhi huwa toh but sometimes its hard even for me isliya humdono ko try chahiya hurt krta jata hai mojha but tb bhi mera pyaar kbhi bhi nhi bdla but tu chorkar jana chahta hai fine by me ya last birthday hai tera toh u can keep ur relationship if u want without any changes mai haar nhi mangunga ill wait but bby jb tu kisior ka hojaiga tb or nhi happy birthday tera leeya bs or kya karu wait karna ka alwa kuch nhi krskta i love u pls smj jana kbhi hope you feel all the love and happiness you bring to everyone around you, especially to me. May this year be full of success, joy and everything your heart desires.you could achieve in ur life No matter where life takes us, i promise you to stand by your side,while giving the out most support n cheering for you and loving you more then u could comprehend Every moment with you is a treasure every smile of yours light up my world❤️",
+      document.getElementById('finalText')
+    );
+  }
+}
+
+// ✍️ TYPING EFFECT
+function typeText(text, el, i=0){
+  if(i < text.length){
+    el.innerHTML += text.charAt(i);
+    setTimeout(()=>typeText(text, el, i+1), 40);
+  }
+}
+
+// 👉 FINAL → PERSONAL
+document.getElementById('final').addEventListener('click', function(){
+  document.getElementById('final').style.display = "none";
+  document.getElementById('personal').style.display = "block";
+});
+
+</script>
+
+</body>
+</html>
